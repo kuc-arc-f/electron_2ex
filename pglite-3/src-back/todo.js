@@ -12,7 +12,7 @@ const todoModule = {
       const ret = await db.query(`
         SELECT * from todo ORDER BY id DESC;
       `)
-      console.log(ret.rows)
+      //console.log(ret.rows)
       db.close();
       retObj.ret = 200;
       retObj.data = ret.rows;
@@ -35,7 +35,7 @@ const todoModule = {
       `);
       db.close();
       retObj.ret = 200;
-      retObj.data = ret.rows;
+      retObj.data = {};
       return retObj;
     } catch (error) {
       db.close();
@@ -55,7 +55,7 @@ const todoModule = {
       `);
       db.close();
       retObj.ret = 200;
-      retObj.data = ret.rows;
+      retObj.data = null;
       return retObj;
     } catch (error) {
       db.close();
@@ -75,7 +75,7 @@ const todoModule = {
       `);
       db.close();
       retObj.ret = 200;
-      retObj.data = ret.rows;
+      retObj.data = null;
       return retObj;
     } catch (error) {
       db.close();
