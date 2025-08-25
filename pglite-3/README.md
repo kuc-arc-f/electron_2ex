@@ -8,7 +8,7 @@
 
 ***
 
-PGLite WASM + electron example
+PGLite WASM + electron drizzle-orm
 
 ***
 ### ChangeLog
@@ -23,8 +23,11 @@ DATA_DIR="/tmp/pgdata"
 ```
 
 ***
-* table: ./table.sql
-
+* migrate
+```
+npx drizzle-kit generate
+npx drizzle-kit migrate
+```
 ***
 * dev-start
 ```

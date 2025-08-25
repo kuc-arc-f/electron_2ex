@@ -1,4 +1,7 @@
 const { PGlite } = require('@electric-sql/pglite');
+const { drizzle } = require('drizzle-orm/pglite');
+const { eq } = require('drizzle-orm');
+const { todo } = require("./schema");
 
 const todoModule = {
   hello: function(){
@@ -7,18 +10,14 @@ const todoModule = {
 
   list: async function(data_path){
     const retObj = {ret: 500, data: null};
-    const db = new PGlite(data_path);
+    const db = drizzle(data_path);
     try {
-      const ret = await db.query(`
-        SELECT * from todo ORDER BY id DESC;
-      `)
-      //console.log(ret.rows)
-      db.close();
+      const result = await db.select().from(todo);
+      //console.log(result);
       retObj.ret = 200;
-      retObj.data = ret.rows;
+      retObj.data = result;
       return retObj;
     } catch (error) {
-      db.close();
       console.error(error);
       console.error("エラーが発生しました:", error.message);
       return retObj;
@@ -27,18 +26,14 @@ const todoModule = {
 
   create: async function(data_path, item){
     const retObj = {ret: 500, data: null};
-    const db = new PGlite(data_path);
+    const db = drizzle(data_path);
     try {
       console.log(item);
-      await db.exec(`
-      INSERT INTO todo (title) VALUES ('${item.title}');
-      `);
-      db.close();
+      await db.insert(todo).values(item);
       retObj.ret = 200;
       retObj.data = {};
       return retObj;
     } catch (error) {
-      db.close();
       console.error(error);
       return retObj;
     }
@@ -47,18 +42,16 @@ const todoModule = {
 
   delete: async function(data_path, item){
     const retObj = {ret: 500, data: null};
-    const db = new PGlite(data_path);
+    const db = drizzle(data_path);
     try {
       console.log(item);
-      await db.exec(`
-      DELETE FROM todo WHERE id = ${item.id};
-      `);
-      db.close();
+      const deleteItem = await db
+      .delete(todo)
+      .where(eq(todo.id, item.id));
       retObj.ret = 200;
       retObj.data = null;
       return retObj;
     } catch (error) {
-      db.close();
       console.error(error);
       return retObj;
     }
@@ -67,18 +60,17 @@ const todoModule = {
 
   update: async function(data_path, item){
     const retObj = {ret: 500, data: null};
-    const db = new PGlite(data_path);
+    const db = drizzle(data_path);
     try {
       console.log(item);
-      await db.exec(`
-      UPDATE todo SET title = '${item.title}' WHERE id = ${item.id};
-      `);
-      db.close();
+      const updateItem = await db
+        .update(todo)
+        .set({ title: item.title })
+        .where(eq(todo.id, item.id));
       retObj.ret = 200;
       retObj.data = null;
       return retObj;
     } catch (error) {
-      db.close();
       console.error(error);
       return retObj;
     }
