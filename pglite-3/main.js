@@ -1,11 +1,11 @@
-//const { app, BrowserWindow} = require('electron/main');
+
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('node:path')
 const fs = require('fs');
 const fsPromises = require('fs').promises;
 const { PGlite } = require('@electric-sql/pglite');
 const todoModule = require('./src-back/todo');
-
+const planModule = require('./src-back/plan');
 
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
@@ -121,6 +121,23 @@ function createWindow () {
 
   ipcMain.handle('post-todo-update', async (_e, item) => {
     const ret = todoModule.update(process.env.DATA_DIR, item);
+    return ret;
+  });
+
+  ipcMain.handle('post-plan-list', async (_e, item) => {
+    const ret = planModule.list(process.env.DATA_DIR, item);
+    return ret;
+  });
+  ipcMain.handle('post-plan-create', async (_e, item) => {
+    const ret = planModule.create(process.env.DATA_DIR, item);
+    return ret;
+  });
+  ipcMain.handle('post-plan-delete', async (_e, item) => {
+    const ret = planModule.delete(process.env.DATA_DIR, item);
+    return ret;
+  });
+  ipcMain.handle('post-plan-update', async (_e, item) => {
+    const ret = planModule.update(process.env.DATA_DIR, item);
     return ret;
   });
 

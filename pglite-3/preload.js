@@ -38,3 +38,16 @@ contextBridge.exposeInMainWorld('myPostTodoUpdate', {
   postTodoUpdate: (a) => ipcRenderer.invoke('post-todo-update', a),
 });
 
+contextBridge.exposeInMainWorld('myPostPlanList', {
+  postPlanList: (a) => ipcRenderer.invoke('post-plan-list', a),
+});
+contextBridge.exposeInMainWorld('myPostPlanCreate', {
+  postPlanCreate: (a) => ipcRenderer.invoke('post-plan-create', a),
+});
+contextBridge.exposeInMainWorld('myPostPlanDelete', {
+  postPlanDelete: (a) => ipcRenderer.invoke('post-plan-delete', a),
+});
+contextBridge.exposeInMainWorld('myPostPlanUpdate', {
+  postPlanUpdate: (a) => ipcRenderer.invoke('post-plan-update', a),
+});
+
